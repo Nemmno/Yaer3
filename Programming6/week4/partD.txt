@@ -1,0 +1,19 @@
+D1.
++a
++b
++t
+-t
+-b
++p
++c
+-p
+-c
+-a
+
+D2.
+- Why is -b printed before +p?: Object 'b' is declared inside a local inner block { ... }. Its scope ends at the closing brace '}', so its destructor runs immediately before execution moves on to create 'p'.
+- Why does p die before c?: Object 'p' is dynamically allocated on the heap using 'new', so its lifetime is controlled manually and ends immediately when 'delete p;' is called. Object 'c' is a local stack variable that stays alive until main() ends, where stack objects are destroyed in reverse order (-c, then -a).
+
+D3.
+- What changes in the output?: The line '-p' will not be printed because destructors for heap-allocated objects are not called automatically when the pointer goes out of scope.
+- What problem does this cause?: It causes a memory leak. In a long-running program, unfreed heap memory keeps accumulating, eventually exhausting available RAM and causing the program to slow down or crash.

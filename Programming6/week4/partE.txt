@@ -1,0 +1,15 @@
+E1.
+'course' is declared const because an attendance sheet belongs to one fixed course and should not be modified after creation. In C++, const member variables must be initialized at the moment of creation using the member initializer list; assigning a value inside the constructor body is illegal because the variable already exists by then.
+
+E2.
+- Design idea: RAII (Resource Acquisition Is Initialization).
+- What the user does NOT have to remember: The user does not have to manually free or clean up the dynamically allocated memory when they are finished using the object, because the destructor handles it automatically.
+- What happens if the destructor is removed?: Every AttendanceSheet object that goes out of scope will leak the heap memory allocated by 'new bool[n]'.
+
+E3.
+Writing 'present[i] = true;' without checking the index causes undefined behavior (memory corruption or a crash) if 'i' is out of bounds (< 0 or >= size). Checking the index keeps memory access safe, and returning a bool informs the caller whether the operation succeeded or failed.
+
+E4.
+- Why it crashes: Passing 'sheet' by value (AttendanceSheet s) creates a shallow copy, meaning both 'sheet.present' and 's.present' point to the exact same heap memory address. When report() ends, 's' is destroyed and frees that memory; when main() later ends, 'sheet' is destroyed and tries to free the exact same memory a second time (double free), crashing the program.
+- Safe declaration:
+void report(const AttendanceSheet& s)
