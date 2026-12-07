@@ -1,0 +1,13 @@
+E1.
+count(), average(), and getCode() only read member data without modifying the object's state, so they are marked const to allow calling them on const Course objects. addScore() modifies the scores vector using push_back(), so it cannot be const.
+
+E2.
+- const Course& c: Best option. It avoids copying the object (fast) and guarantees printSummary cannot modify c (safe).
+- Course c: Safe from modifying the original object, but costs time and memory because it creates a full copy of the Course object (including the scores vector).
+- Course& c: Fast (no copy), but risks accidentally modifying the original object and cannot accept const Course objects.
+
+E3.
+average() and printSummary() will show compiler errors. average() is a const member function, so it cannot call non-const count(). Similarly, printSummary() takes const Course& c, so calling non-const c.count() is forbidden.
+
+E4.
+No, they are not the same. const double average() means the return value (double) is constant, rather than promising the member function will not modify the object. The compiler will report an error inside printSummary() on the line calling c.average(), because c is a const object and cannot call a non-const member function.
