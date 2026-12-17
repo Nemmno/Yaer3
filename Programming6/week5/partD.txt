@@ -1,0 +1,17 @@
+D1.
+100
+105 110
+
+D2.
+Step 1: w.add(100) adds 100 directly to w (w.money becomes 100) and returns a temporary copy of w (temp1 with money = 100).
+Step 2: .add(50) is called on temp1, changing temp1.money to 150, and returns a new copy (temp2 with money = 150). Object w is not changed.
+Step 3: .add(20) is called on temp2, changing temp2.money to 170, and returns a new copy (temp3), which is then discarded. Therefore, w.money remains 100.
+
+D3.
+w.add(5) adds 5 directly to w (making w.money = 105) and returns a temporary copy with money = 105. The second .add(5) modifies that temporary copy to 110 and assigns it to x. As a result, w has 105 and x has 110.
+
+D4.
+Add the '&' character to the return type of add: Wallet& add(int m)
+Output after the fix:
+170
+180 180
