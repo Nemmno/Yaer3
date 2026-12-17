@@ -1,0 +1,11 @@
+Item                            | Which class? | private, protected or public? | const?
+--------------------------------|--------------|-------------------------------|-------
+card number                     | LoyaltyCard  | private                       | yes (const string)
+owner name                      | LoyaltyCard  | private                       | no
+number of stamps                | LoyaltyCard  | private                       | no
+a helper that adds n stamps     | LoyaltyCard  | protected                     | no
+buy()                           | LoyaltyCard  | public                        | no
+redeem()                        | LoyaltyCard  | public                        | no
+getters for number, owner, stamps| LoyaltyCard | public                        | yes (const member function)
+monthly bonus                   | GoldCard     | private                       | yes (const int)
+addMonthlyBonus()               | GoldCard     | public                        | no
